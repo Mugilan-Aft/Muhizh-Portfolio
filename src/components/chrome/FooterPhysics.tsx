@@ -38,7 +38,7 @@ export function FooterPhysics({
     { label: 'CONTACT', href: '/contact' },
   ];
 
-  // 3 lime link discs (hidden if empty) + up to 4 picture/project discs
+  // 4 link discs (Instagram, Facebook, email, phone — hidden if empty) + 4 picture discs
   const socialDiscs: DiscSpec[] = [
     ...(settings.instagram
       ? [{ id: 'ig', kind: 'social' as const, label: 'IG', href: settings.instagram, color: '#B6FE00', ink: '#013900', radiusVw: 6.35 }]
@@ -49,7 +49,13 @@ export function FooterPhysics({
     ...(settings.email
       ? [{ id: 'em', kind: 'social' as const, label: '@', href: `mailto:${settings.email}`, color: '#B6FE00', ink: '#013900', radiusVw: 6.35 }]
       : []),
+    ...(settings.phone
+      ? [{ id: 'ph', kind: 'social' as const, label: 'TEL', href: `tel:${settings.phone.replace(/\s+/g, '')}`, color: '#B6FE00', ink: '#013900', radiusVw: 6.35 }]
+      : []),
   ];
+
+  const dragStart = useRef<{ x: number; y: number } | null>(null);
+  const wasDragged = useRef(false);
 
   const projectDiscs: DiscSpec[] = projects.slice(0, 4).map((p, i) => {
     const theme = getProjectTheme(p.themeSlot || i);
@@ -220,6 +226,18 @@ export function FooterPhysics({
                 backgroundColor: d.color,
                 color: d.kind === 'social' ? d.ink : '#013900',
               }}
+              onPointerDown={(e) => {
+                dragStart.current = { x: e.clientX, y: e.clientY };
+                wasDragged.current = false;
+              }}
+              onPointerMove={(e) => {
+                if (!dragStart.current) return;
+                const dist = Math.hypot(e.clientX - dragStart.current.x, e.clientY - dragStart.current.y);
+                if (dist > 6) wasDragged.current = true;
+              }}
+              onPointerUp={() => {
+                dragStart.current = null;
+              }}
               data-cursor="hand"
             >
               {d.kind === 'social' && d.href ? (
@@ -229,6 +247,9 @@ export function FooterPhysics({
                   rel={d.href.startsWith('http') ? 'noreferrer' : undefined}
                   className={styles.discLink}
                   aria-label={d.label}
+                  onClick={(e) => {
+                    if (wasDragged.current) e.preventDefault();
+                  }}
                 >
                   <span>{d.label}</span>
                 </a>

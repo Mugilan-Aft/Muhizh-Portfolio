@@ -49,6 +49,10 @@ export function PageTransition({ projectThemes }: { projectThemes: ProjectThemeM
       }, 100);
       return () => clearTimeout(timer);
     }
+    // Ensure browser back/forward always leaves the page revealed with native scroll restoration
+    if (!pendingHref.current && !isTransitioning.current) {
+      revealedBus.emit();
+    }
   }, [pathname]);
 
   useEffect(() => {
