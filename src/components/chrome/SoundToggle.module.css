@@ -34,17 +34,20 @@
 
 .icon {
   position: absolute;
-  right: 0.7vw;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.85vw;
-  color: var(--ink);
+  right: 0.72vw;
+  width: 1.15vw;
+  height: 1.15vw;
+  color: rgba(1, 57, 0, 0.45);
   pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .active .icon {
   right: auto;
-  left: 0.75vw;
+  left: 0.72vw;
+  color: var(--ink);
 }
 
 @media (max-width: 743px) {

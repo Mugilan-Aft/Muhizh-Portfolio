@@ -1,10 +1,11 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { revealedBus } from '@/lib/revealed';
+import { soundController } from '@/lib/sound';
 import styles from './HeaderMark.module.css';
 
 export function HeaderMark({
@@ -17,6 +18,7 @@ export function HeaderMark({
   const scopeRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
+  const [stuckDown, setStuckDown] = useState(false);
 
   useGSAP(
     () => {
@@ -47,9 +49,19 @@ export function HeaderMark({
       <p ref={captionRef} className={styles.caption}>
         {cornerCaption}
       </p>
-      <Link ref={logoRef} href="/" className={styles.logo} aria-label={`${brandName} Home`}>
-        <span className={styles.badge}>
+      <Link
+        ref={logoRef}
+        href="/"
+        className={styles.logo}
+        aria-label={`${brandName} Home`}
+        onPointerDown={() => {
+          setStuckDown(true);
+          soundController.play('peel');
+        }}
+      >
+        <span className={`${styles.badge} ${stuckDown ? styles.stuckDown : ''}`}>
           <span className={styles.badgeText}>{brandName}</span>
+          <span className={styles.peelCorner} aria-hidden="true" />
         </span>
       </Link>
     </header>

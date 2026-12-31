@@ -97,13 +97,13 @@ export function ArcHeading({
               display: 'inline-block',
               overflow: 'hidden',
               verticalAlign: 'bottom',
+              width: isSpace ? '0.18em' : undefined,
               transform: `translate3d(${dxVw}vw, ${yVw}vw, 0) rotate(${rotateDeg}deg)`,
               transformOrigin: '50% 100%',
-              marginRight: isSpace ? '0.22em' : undefined,
             }}
           >
             <span data-arc-letter style={{ display: 'inline-block' }}>
-              {isSpace ? '\u00A0' : ch}
+              {isSpace ? '' : ch}
             </span>
           </span>
         );

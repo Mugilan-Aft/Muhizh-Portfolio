@@ -133,11 +133,11 @@ svg {
   position: relative;
 }
 
-.paper-texture::after {
+:where(.paper-texture)::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("/textures/paper-crumple.svg");
+  background-image: url("/textures/paper-crumple.png");
   background-size: 100% auto;
   background-repeat: repeat-y;
   opacity: 0.2;
