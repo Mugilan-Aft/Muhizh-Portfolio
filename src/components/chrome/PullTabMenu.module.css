@@ -1,0 +1,173 @@
+.wrapper {
+  position: fixed;
+  top: 0;
+  right: 1.4vw;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.tab {
+  position: relative;
+  width: 9.3vw;
+  min-height: 4.681vw;
+  background-color: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.6vw;
+  filter: drop-shadow(0.35vw 0.45vw 0 var(--drop));
+}
+
+.tabDotted {
+  width: 72%;
+  border-top: 0.208vw dotted var(--ink);
+  margin-bottom: 0.4vw;
+}
+
+.tabText {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(12px, 1.35vw);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tabNotch {
+  position: absolute;
+  left: 0;
+  bottom: -1.38vw;
+  width: 100%;
+  height: 1.4vw;
+}
+
+.sheet {
+  width: 31vw;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  box-shadow: var(--shadow-hard);
+  border-bottom-left-radius: 1vw;
+}
+
+.list {
+  list-style: none;
+  padding: 1.2vw 1.6vw 1.6vw;
+}
+
+.row {
+  position: relative;
+}
+
+.dottedRule {
+  border-top: 0.208vw dotted rgba(1, 57, 0, 0.35);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75vw 0;
+  gap: 0.8vw;
+}
+
+.thumbWrap {
+  width: 0;
+  overflow: hidden;
+  transition: width 0.22s ease;
+  flex-shrink: 0;
+}
+
+.thumbOpen {
+  width: 5.4vw;
+}
+
+.thumb {
+  width: 5.4vw;
+  height: 4.2vw;
+  object-fit: cover;
+  border-radius: 0.5vw;
+  transform: rotate(-5deg);
+  border: 0.14vw solid var(--ink);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4.167vw;
+  line-height: 1;
+  letter-spacing: -0.125vw;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.arrowDot {
+  width: 2vw;
+  height: 2vw;
+  border-radius: 50%;
+  background-color: var(--lime);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1vw;
+  font-weight: 800;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.arrowActive {
+  transform: rotate(45deg);
+}
+
+@media (max-width: 743px) {
+  .wrapper {
+    right: 0;
+    top: 14vw;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+
+  .tab {
+    width: 11vw;
+    min-height: 24vw;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 2vw 1vw;
+  }
+
+  .tabText {
+    font-size: 3.8vw;
+  }
+
+  .tabNotch {
+    display: none;
+  }
+
+  .sheet {
+    width: 70vw;
+    border-radius: 3vw 0 0 3vw;
+  }
+
+  .list {
+    padding: 4vw;
+  }
+
+  .label {
+    font-size: 9.2vw;
+    letter-spacing: -0.25vw;
+  }
+
+  .arrowDot {
+    width: 6vw;
+    height: 6vw;
+    font-size: 3vw;
+  }
+
+  .thumbWrap,
+  .thumbOpen {
+    display: none;
+  }
+}

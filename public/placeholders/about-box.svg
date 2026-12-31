@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720">
+  <rect width="900" height="720" fill="#E8D7B9" />
+  <polygon points="150,240 750,240 820,620 80,620" fill="#C79F70" />
+  <polygon points="150,240 450,140 750,240 450,310" fill="#B48755" />
+  <rect x="330" y="290" width="240" height="170" rx="22" fill="#013900" />
+  <text x="450" y="390" text-anchor="middle" fill="#B6FE00" font-family="sans-serif" font-weight="800" font-size="38">STUDIO</text>
+</svg>

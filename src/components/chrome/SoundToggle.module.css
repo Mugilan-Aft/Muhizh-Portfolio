@@ -1,0 +1,78 @@
+.pill {
+  position: fixed;
+  right: 1.4vw;
+  bottom: 1.4vw;
+  z-index: 4000;
+  width: 5.95vw;
+  height: 2.72vw;
+  border-radius: 9999px;
+  background-color: var(--cream);
+  border: 0.16vw solid var(--ink);
+  box-shadow: 0.25vw 0.35vw 0 var(--drop);
+  display: flex;
+  align-items: center;
+  padding: 0.24vw;
+  transition: background-color 0.25s ease;
+}
+
+.active {
+  background-color: var(--lime);
+}
+
+.knob {
+  width: 2vw;
+  height: 2vw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f2e5ba, #cfb478);
+  border: 0.14vw solid var(--ink);
+  transition: transform 0.25s ease;
+}
+
+.active .knob {
+  transform: translateX(3.2vw);
+}
+
+.icon {
+  position: absolute;
+  right: 0.7vw;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85vw;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.active .icon {
+  right: auto;
+  left: 0.75vw;
+}
+
+@media (max-width: 743px) {
+  .pill {
+    right: 3.5vw;
+    bottom: 3.5vw;
+    width: 17vw;
+    height: 8vw;
+    border-width: 0.5vw;
+    padding: 0.8vw;
+  }
+
+  .knob {
+    width: 5.6vw;
+    height: 5.6vw;
+    border-width: 0.4vw;
+  }
+
+  .active .knob {
+    transform: translateX(9vw);
+  }
+
+  .icon {
+    font-size: 2.8vw;
+    right: 2vw;
+  }
+
+  .active .icon {
+    left: 2vw;
+  }
+}

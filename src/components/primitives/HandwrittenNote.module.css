@@ -1,0 +1,41 @@
+.note {
+  position: relative;
+  display: inline-block;
+  transform: rotate(353deg);
+  font-family: var(--font-hand);
+  font-size: 0.9722vw;
+  line-height: 1.0417vw;
+  padding: 0.9vw 0 0 1.4vw;
+}
+
+.cross {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9vw;
+  height: 5vw;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.text {
+  position: relative;
+  z-index: 2;
+}
+
+.line {
+  white-space: nowrap;
+}
+
+@media (max-width: 743px) {
+  .note {
+    font-size: 3.59vw;
+    line-height: 3.846vw;
+    padding: 2vw 0 0 3vw;
+  }
+
+  .cross {
+    width: 24vw;
+    height: 14vw;
+  }
+}

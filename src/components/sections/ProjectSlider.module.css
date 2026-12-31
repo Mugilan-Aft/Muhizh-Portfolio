@@ -1,0 +1,267 @@
+.slider {
+  position: relative;
+  min-height: 62vw;
+  padding-top: 9vw;
+  padding-bottom: 14vw;
+  z-index: 3;
+  overflow: hidden;
+  transition: background-color 0.4s ease;
+}
+
+.wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 4;
+  padding: 0 3vw;
+}
+
+.topTag {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2vw;
+}
+
+.leftCol {
+  position: absolute;
+  left: 3vw;
+  top: 12vw;
+  width: 21vw;
+  z-index: 6;
+}
+
+.tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7vw;
+  margin-bottom: 2.2vw;
+}
+
+.copy {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: max(12px, 1.12vw);
+  line-height: 1.32;
+  color: rgba(1, 57, 0, 0.85);
+}
+
+.centerStage {
+  position: relative;
+  width: 62vw;
+  margin: 0 auto;
+  min-height: 36vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.wordStack {
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.theWord {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 9vw;
+  line-height: 0.78;
+}
+
+.describingWord {
+  font-size: 16vw;
+  line-height: 0.76;
+}
+
+.ringHalo {
+  position: absolute;
+  width: 26vw;
+  height: 26vw;
+  border-radius: 50%;
+  border: 0.35vw dashed;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.discSlot {
+  position: absolute;
+  width: 25vw;
+  height: 25vw;
+  z-index: 5;
+}
+
+.discCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.photoLeft {
+  position: absolute;
+  left: 1vw;
+  top: 7vw;
+  width: 13vw;
+  z-index: 4;
+}
+
+.photoRight {
+  position: absolute;
+  right: 1vw;
+  top: 11vw;
+  width: 13vw;
+  z-index: 4;
+}
+
+.exploreWrap {
+  position: absolute;
+  right: 10vw;
+  top: 4vw;
+  z-index: 7;
+}
+
+.projectTitle {
+  margin-top: 2vw;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2vw;
+  text-transform: uppercase;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.wheelWrap {
+  position: absolute;
+  right: -9vw;
+  top: 14vw;
+  width: 22vw;
+  height: 22vw;
+  z-index: 6;
+}
+
+.wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.85s cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+.wheelItem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5.5vw;
+  height: 5.5vw;
+  margin: -2.75vw 0 0 -2.75vw;
+  border-radius: 50%;
+  border: 0.25vw solid;
+  box-shadow: 0.25vw 0.35vw 0 var(--drop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85vw;
+  color: var(--ink);
+  text-transform: uppercase;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wheelItemActive {
+  box-shadow: 0 0 0 0.25vw var(--ink), 0.35vw 0.5vw 0 var(--drop);
+}
+
+.mobileArrows {
+  display: none;
+}
+
+@media (max-width: 743px) {
+  .slider {
+    padding-top: 16vw;
+    padding-bottom: 24vw;
+  }
+
+  .centerStage {
+    width: 100%;
+    min-height: 92vw;
+  }
+
+  .theWord {
+    font-size: 16vw;
+  }
+
+  .describingWord {
+    font-size: 24vw;
+  }
+
+  .discSlot {
+    width: 52vw;
+    height: 52vw;
+  }
+
+  .ringHalo {
+    width: 54vw;
+    height: 54vw;
+  }
+
+  .photoLeft {
+    width: 24vw;
+    left: 2vw;
+    top: 48vw;
+  }
+
+  .photoRight {
+    width: 24vw;
+    right: 2vw;
+    top: 48vw;
+  }
+
+  .exploreWrap {
+    right: 4vw;
+    top: 12vw;
+  }
+
+  .leftCol {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    margin-top: 10vw;
+  }
+
+  .copy {
+    font-size: 3.7vw;
+  }
+
+  .wheelWrap {
+    display: none;
+  }
+
+  .mobileArrows {
+    display: flex;
+    justify-content: center;
+    gap: 8vw;
+    margin-top: 8vw;
+  }
+
+  .arrowBtn {
+    width: 13vw;
+    height: 13vw;
+    border-radius: 50%;
+    background-color: var(--cream);
+    color: var(--ink);
+    border: 0.4vw solid var(--ink);
+    font-size: 6vw;
+    font-weight: 800;
+    box-shadow: var(--shadow-hard-mobile);
+  }
+}

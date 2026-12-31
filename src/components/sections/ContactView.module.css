@@ -1,0 +1,194 @@
+.page {
+  position: relative;
+  background-color: var(--lime);
+  color: var(--ink);
+  padding: 10vw 4vw 0;
+  z-index: 20;
+}
+
+.hero {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2vw;
+  margin-bottom: 4vw;
+}
+
+.title {
+  font-size: 13.194vw;
+  line-height: 0.8265;
+  letter-spacing: -0.24vw;
+}
+
+.stickyNote {
+  position: absolute;
+  right: 2vw;
+  top: 2vw;
+  width: 16vw;
+  background-color: #f7e44c;
+  color: #4f3a00;
+  padding: 1.6vw;
+  transform: rotate(4deg);
+  box-shadow: var(--shadow-hard);
+  font-family: var(--font-hand);
+  font-size: 1.05vw;
+  text-align: left;
+}
+
+.stickyTape {
+  position: absolute;
+  top: -1.2vw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7vw;
+}
+
+.sheet {
+  position: relative;
+  background-color: var(--cream);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-hard);
+  padding: 1.6vw 3.5vw 4vw;
+  margin-bottom: -12vw;
+  z-index: 22;
+}
+
+.punchedTop {
+  height: 1.4vw;
+  margin-bottom: 2.5vw;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 16vw;
+  gap: 2vw;
+  align-items: stretch;
+}
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4vw;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vw;
+}
+
+.field span {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(12px, 1.1vw);
+}
+
+.field input,
+.field textarea {
+  background-color: var(--field);
+  color: var(--field-ink);
+  border: none;
+  border-radius: var(--radius-field);
+  padding: 1.1vw 1.4vw;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: max(14px, 1.05vw);
+  resize: vertical;
+}
+
+.messageField {
+  grid-column: 1 / -1;
+}
+
+.sendBtn {
+  background-color: var(--ink);
+  color: var(--lime);
+  border-radius: var(--radius-index);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4vw;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sendBtn:hover:not(:disabled) {
+  background-color: var(--lime);
+  color: var(--ink);
+}
+
+.feedbackError,
+.feedbackSuccess {
+  margin-top: 1.4vw;
+  font-weight: 700;
+  font-size: max(13px, 1.05vw);
+}
+
+.feedbackError {
+  color: #a82712;
+}
+
+.feedbackSuccess {
+  color: var(--ink);
+}
+
+.directLinks {
+  margin-top: 2.5vw;
+  padding-top: 1.5vw;
+  border-top: 0.2vw dashed var(--cream-rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5vw;
+}
+
+.directLink {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(14px, 1.6vw);
+  text-decoration: underline;
+}
+
+@media (max-width: 743px) {
+  .page {
+    padding: 32vw 4vw 0;
+  }
+
+  .title {
+    font-size: 17vw;
+    letter-spacing: -0.5vw;
+  }
+
+  .stickyNote {
+    display: none;
+  }
+
+  .sheet {
+    padding: 4vw 5vw 8vw;
+    border-radius: 6vw;
+    margin-bottom: -14vw;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    gap: 5vw;
+  }
+
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+    gap: 4vw;
+  }
+
+  .field input,
+  .field textarea {
+    padding: 3.5vw 4vw;
+    border-radius: 3.5vw;
+  }
+
+  .sendBtn {
+    padding: 4.5vw;
+    font-size: 9vw;
+    border-radius: 5vw;
+  }
+}

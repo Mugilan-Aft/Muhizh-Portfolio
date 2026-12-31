@@ -1,0 +1,173 @@
+.lab {
+  background-color: var(--forest);
+  overflow-x: hidden;
+}
+
+.hero {
+  padding-top: 0;
+  z-index: 10;
+}
+
+.heroInner {
+  padding-top: 10vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2vw;
+}
+
+.heroTitle {
+  font-size: 15vw;
+  line-height: 0.78;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2vw;
+}
+
+.replayBtn {
+  background-color: var(--ink);
+  color: var(--lime);
+  padding: 0.9vw 2vw;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(13px, 1.3vw);
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.25s ease;
+}
+
+.replayBtn:hover {
+  transform: translateY(-0.25vw);
+}
+
+.themeBand {
+  margin-top: -10.336vw;
+  padding-top: 14vw;
+  padding-left: 4vw;
+  padding-right: 4vw;
+}
+
+.bandInner {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5vw;
+}
+
+.bandHeader {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+}
+
+.perfWrap {
+  flex: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 0.5fr;
+  gap: 3vw;
+  align-items: center;
+}
+
+.card {
+  padding: 2.5vw;
+  border-radius: var(--radius-index);
+  box-shadow: var(--shadow-hard);
+}
+
+.cardLabel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: max(11px, 1vw);
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 1vw;
+}
+
+.arcDemo {
+  font-size: 5.5vw;
+  line-height: 0.85;
+  margin-bottom: 1.5vw;
+}
+
+.riseLetters {
+  font-size: 2.4vw;
+  line-height: 1;
+  margin-bottom: 1vw;
+}
+
+.riseLines {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: max(13px, 1.1vw);
+  line-height: 1.35;
+}
+
+.photoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vw;
+}
+
+.labPhoto {
+  width: 18vw;
+}
+
+.badgeCol {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 743px) {
+  .hero {
+    padding-top: 0;
+  }
+
+  .heroInner {
+    padding-top: 32vw;
+  }
+
+  .heroTitle {
+    font-size: 18vw;
+    white-space: nowrap;
+  }
+
+  .replayBtn {
+    font-size: 4vw;
+    padding: 2.5vw 5vw;
+  }
+
+  .themeBand {
+    padding-top: 22vw;
+    padding-bottom: 22vw;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 6vw;
+  }
+
+  .card {
+    padding: 5vw;
+    border-radius: 5vw;
+  }
+
+  .arcDemo {
+    font-size: 15vw;
+  }
+
+  .riseLetters {
+    font-size: 7vw;
+  }
+
+  .labPhoto {
+    width: 60vw;
+  }
+}

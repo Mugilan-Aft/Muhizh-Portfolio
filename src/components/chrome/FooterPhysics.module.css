@@ -1,0 +1,228 @@
+.footer {
+  position: relative;
+  background-color: var(--forest);
+  color: var(--lime);
+  padding-top: 4vw;
+  padding-bottom: 2vw;
+  margin-top: -2vw;
+  z-index: 15;
+}
+
+.topCurve {
+  position: absolute;
+  top: -10.2vw;
+  left: 0;
+  width: 100%;
+  height: 10.336vw;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 3;
+  padding: 0 3vw;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12vw, 1fr));
+  gap: 2vw;
+  justify-items: center;
+  margin-bottom: 3vw;
+}
+
+.navLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7vw;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.8vw;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: transform 0.3s ease;
+}
+
+.navLink:hover {
+  transform: translateY(-0.4vw);
+}
+
+.navWord {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.navChar {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.navChar::after {
+  content: attr(data-char);
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.navLink:hover .navChar {
+  transform: translateY(-100%);
+}
+
+.navDot {
+  width: 0.45vw;
+  height: 0.45vw;
+  border-radius: 50%;
+  background-color: var(--lime);
+}
+
+.brandRow {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1vw;
+}
+
+.footerLogo {
+  display: inline-block;
+  padding: 0.4vw 1.2vw;
+  border: 0.16vw solid var(--lime);
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4vw;
+  text-transform: uppercase;
+}
+
+.headlineWrap {
+  text-align: center;
+  margin-bottom: 2vw;
+}
+
+.headline {
+  font-size: 14.4vw;
+  line-height: 0.73;
+  color: var(--lime);
+}
+
+.arena {
+  position: relative;
+  width: 100%;
+  height: 28vw;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0.4vw 0.6vw 0 var(--drop);
+  will-change: transform;
+  cursor: grab;
+}
+
+.disc:active {
+  cursor: grabbing;
+}
+
+.socialDisc {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.2vw;
+}
+
+.discLink {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.projectDiscInner {
+  width: 86%;
+  height: 86%;
+  border-radius: 50%;
+  border: 0.25vw dashed rgba(1, 57, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6vw;
+  padding: 1vw;
+  text-align: center;
+}
+
+.discHole {
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--forest);
+}
+
+.discTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5vw;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.copyright {
+  text-align: center;
+  font-size: max(11px, 0.9vw);
+  color: rgba(182, 254, 0, 0.72);
+  margin-top: 1.4vw;
+}
+
+@media (max-width: 743px) {
+  .nav {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5vw;
+    margin-bottom: 6vw;
+  }
+
+  .navLink {
+    font-size: 6vw;
+  }
+
+  .navDot {
+    width: 1.4vw;
+    height: 1.4vw;
+  }
+
+  .footerLogo {
+    font-size: 3.8vw;
+    padding: 1vw 3vw;
+  }
+
+  .headline {
+    font-size: 26vw;
+  }
+
+  .arena {
+    height: 68vw;
+  }
+
+  .socialDisc {
+    width: calc(12.7vw * 1.58) !important;
+    height: calc(12.7vw * 1.58) !important;
+    font-size: 5vw;
+  }
+
+  .projectDisc {
+    width: calc(18.7vw * 1.58) !important;
+    height: calc(18.7vw * 1.58) !important;
+  }
+
+  .discTitle {
+    font-size: 2.8vw;
+  }
+}

@@ -1,0 +1,175 @@
+.wrap {
+  background-color: var(--lime);
+  color: var(--ink);
+  padding-bottom: 14vw;
+}
+
+.header {
+  padding: 10vw 4vw 6vw;
+  overflow: hidden;
+}
+
+.headerGrid {
+  display: grid;
+  grid-template-columns: 1fr 47vw;
+  gap: 3vw;
+  align-items: center;
+}
+
+.date {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(12px, 1.3vw);
+  display: block;
+  margin-bottom: 1vw;
+}
+
+.title {
+  font-size: 5.5vw;
+  line-height: 0.9;
+  margin-bottom: 2vw;
+}
+
+.photoCol {
+  transform: rotate(-10.2deg) translateX(6vw);
+  border-radius: 3vw;
+  overflow: hidden;
+  box-shadow: var(--shadow-hard);
+}
+
+.heroImg {
+  width: 100%;
+  height: auto;
+}
+
+.sheetWrap {
+  padding: 0 4vw;
+}
+
+.sheet {
+  width: 74.7vw;
+  margin: 0 auto;
+  background-color: var(--cream);
+  border-radius: var(--radius-sheet);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+
+.punchedTop {
+  height: 1.4vw;
+  margin: 1vw 2vw 0;
+}
+
+.sheetGrid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.5fr;
+  gap: 4vw;
+  padding: 4vw;
+}
+
+.lead {
+  font-weight: 700;
+  font-size: max(16px, 1.4vw);
+  line-height: 1.4;
+  margin-bottom: 2vw;
+}
+
+.para {
+  font-size: max(14px, 1.1vw);
+  line-height: 1.65;
+  margin-bottom: 1.4vw;
+}
+
+.shareCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vw;
+  align-items: flex-start;
+}
+
+.shareLabel {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.4vw;
+}
+
+.shareBtn,
+.backLink {
+  background-color: var(--field);
+  color: var(--field-ink);
+  padding: 0.6vw 1.2vw;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(12px, 1.1vw);
+}
+
+.backLink {
+  margin-top: 2vw;
+  background-color: var(--lime);
+  color: var(--ink);
+}
+
+.related {
+  width: 74.7vw;
+  margin: 6vw auto 0;
+}
+
+.relatedHeading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3vw;
+  margin-bottom: 2vw;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2vw;
+}
+
+.relatedCard {
+  background-color: var(--cream);
+  padding: 2vw;
+  border-radius: 2vw;
+  box-shadow: var(--shadow-hard);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vw;
+}
+
+@media (max-width: 743px) {
+  .header {
+    padding-top: 32vw;
+  }
+
+  .headerGrid {
+    grid-template-columns: 1fr;
+    gap: 6vw;
+  }
+
+  .title {
+    font-size: 12vw;
+  }
+
+  .photoCol {
+    transform: rotate(-4deg);
+  }
+
+  .sheet,
+  .related {
+    width: 100%;
+  }
+
+  .sheetGrid,
+  .relatedGrid {
+    grid-template-columns: 1fr;
+    padding: 6vw;
+  }
+
+  .shareBtn,
+  .backLink {
+    font-size: 4vw;
+    padding: 2vw 4vw;
+  }
+}

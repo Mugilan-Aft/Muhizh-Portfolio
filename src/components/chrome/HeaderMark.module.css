@@ -1,0 +1,88 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  pointer-events: none;
+  padding: 2.2vw 1.6vw 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.caption {
+  position: absolute;
+  top: 1.4vw;
+  left: 1.6vw;
+  max-width: 14vw;
+  padding-left: 0.8vw;
+  border-left: 0.208vw dotted currentColor;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(11px, 0.95vw);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.logo {
+  pointer-events: auto;
+  width: 9vw;
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.55vw 0.8vw;
+  background-color: var(--ink);
+  color: var(--lime);
+  border-radius: 9999px;
+  border: 0.16vw solid var(--lime);
+  box-shadow: 0.35vw 0.45vw 0 var(--drop);
+  transform: rotate(-3deg);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo:hover .badge {
+  transform: rotate(2deg) scale(1.04);
+}
+
+.badgeText {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25vw;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 743px) {
+  .header {
+    padding: 3vw 3.5vw 0;
+  }
+
+  .caption {
+    display: none;
+  }
+
+  .logo {
+    width: 37vw;
+  }
+
+  .badge {
+    padding: 1.6vw 3vw;
+    border-width: 0.5vw;
+  }
+
+  .badgeText {
+    font-size: 4.5vw;
+  }
+}

@@ -1,0 +1,134 @@
+.page {
+  position: relative;
+  min-height: 92svh;
+  padding: 10vw 3vw 16vw;
+  transition: background-color 0.45s ease;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 5vw;
+  position: relative;
+  z-index: 4;
+}
+
+.title {
+  font-size: 8.4vw;
+  line-height: 0.83;
+  letter-spacing: -0.16vw;
+  color: var(--ink);
+}
+
+.noteSlot {
+  min-height: 3.5vw;
+  display: flex;
+  justify-content: center;
+  margin-top: 1vw;
+}
+
+.hillStage {
+  position: relative;
+  padding-top: 3vw;
+  padding-bottom: 4vw;
+}
+
+.hillShape {
+  position: absolute;
+  left: -10vw;
+  right: -10vw;
+  bottom: -6vw;
+  height: 22vw;
+  background-color: rgba(1, 57, 0, 0.14);
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
+}
+
+.discsRow {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.disc {
+  width: 18.7vw;
+  height: 18.7vw;
+  border-radius: 50%;
+  border: 0.4vw dashed;
+  box-shadow: var(--shadow-hard);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5vw;
+  padding: 1.5vw;
+  text-align: center;
+  margin-left: -4.4vw;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), z-index 0s;
+}
+
+.disc:first-child {
+  margin-left: 0;
+}
+
+.disc:hover {
+  transform: translateY(-2.4vw) rotate(-6deg) scale(1.06);
+  z-index: 10;
+}
+
+.discHole {
+  width: 3.4vw;
+  height: 3.4vw;
+  border-radius: 50%;
+  background-color: var(--forest);
+}
+
+.discWord {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.2vw;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.discName {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: max(11px, 0.95vw);
+  color: var(--ink);
+}
+
+@media (max-width: 743px) {
+  .page {
+    padding: 32vw 4vw 24vw;
+  }
+
+  .title {
+    font-size: 17vw;
+  }
+
+  .discsRow {
+    display: grid;
+    grid-template-columns: repeat(2, 44vw);
+    gap: 4vw;
+    justify-content: center;
+  }
+
+  .disc {
+    width: 44vw;
+    height: 44vw;
+    margin-left: 0;
+    margin-top: 0 !important;
+  }
+
+  .discHole {
+    width: 9vw;
+    height: 9vw;
+  }
+
+  .discWord {
+    font-size: 5.5vw;
+  }
+}

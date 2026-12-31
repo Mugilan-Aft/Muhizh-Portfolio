@@ -1,0 +1,101 @@
+.badge {
+  position: relative;
+  width: 11.5vw;
+  height: 11.5vw;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(8deg);
+  overflow: hidden;
+  box-shadow: 0.4vw 0.6vw 0 var(--drop);
+}
+
+.dottedRing {
+  position: absolute;
+  inset: 0.5vw;
+  border-radius: 50%;
+  border: 0.24vw dotted var(--ink);
+  transition: transform 0.8s linear;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.badge:hover .dottedRing,
+.badge:active .dottedRing {
+  transform: rotate(24deg);
+}
+
+.limeWave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: var(--lime);
+  transform: scale(0);
+  transition: transform 1.3s cubic-bezier(0.3, 0.45, 0.3, 1);
+  z-index: 1;
+}
+
+.badge:hover .limeWave,
+.badge:active .limeWave {
+  transform: scale(1);
+}
+
+.content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25vw;
+}
+
+.label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.8vw;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8vw;
+  height: 1.8vw;
+  border-radius: 50%;
+  background-color: var(--lime);
+  font-size: 1vw;
+  font-weight: 800;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.badge:hover .arrow,
+.badge:active .arrow {
+  transform: rotate(45deg);
+}
+
+@media (max-width: 743px) {
+  .badge {
+    width: 26vw;
+    height: 26vw;
+  }
+
+  .dottedRing {
+    inset: 1.2vw;
+    border-width: 0.6vw;
+  }
+
+  .label {
+    font-size: 4.5vw;
+  }
+
+  .arrow {
+    width: 4.8vw;
+    height: 4.8vw;
+    font-size: 2.8vw;
+  }
+}

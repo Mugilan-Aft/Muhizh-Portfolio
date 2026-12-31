@@ -1,0 +1,147 @@
+.section {
+  position: relative;
+  height: 100svh;
+  background-color: var(--lime);
+  color: var(--ink);
+  margin-top: -10.336vw;
+  padding-top: 11.5vw;
+  z-index: 2;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9vw;
+  margin-bottom: 1.5vw;
+  padding: 0 4vw;
+  flex-shrink: 0;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 6.25vw;
+  line-height: 0.77;
+  letter-spacing: -0.188vw;
+  text-transform: uppercase;
+  max-width: 56vw;
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  gap: 14vw;
+  width: max-content;
+  padding: 2vw 10vw 6vw;
+  will-change: transform;
+}
+
+.wordCluster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2.5vw;
+  padding: 2vw 0;
+}
+
+/* Row 2 sits diagonally lower per DESIGN.md §4.5 */
+.clusterLower {
+  margin-top: 26vw;
+}
+
+.badgeNum {
+  width: 2.8vw;
+  height: 2.8vw;
+  border-radius: 50%;
+  border: 0.2vw solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hand);
+  font-size: 1.4vw;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 2vw;
+}
+
+.giantWord {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28vw;
+  line-height: 0.82;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.propPhoto {
+  position: absolute;
+  left: 24%;
+  top: 0.5vw;
+  width: 15vw;
+  z-index: 4;
+}
+
+.propDisc {
+  position: absolute;
+  right: 12%;
+  bottom: -2vw;
+  width: 14vw;
+  height: 14vw;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.propNote {
+  position: absolute;
+  left: 26%;
+  bottom: -2.2vw;
+  z-index: 5;
+}
+
+.arrowSvg {
+  width: 16vw;
+  height: 7.5vw;
+  flex-shrink: 0;
+  margin-left: 2vw;
+}
+
+@media (max-width: 743px) {
+  .section {
+    padding-top: 20vw;
+  }
+
+  .headline {
+    font-size: 13vw;
+    max-width: 90vw;
+  }
+
+  .clusterLower {
+    margin-top: 18vw;
+  }
+
+  .giantWord {
+    font-size: 62vw;
+  }
+
+  .propPhoto {
+    width: 38vw;
+  }
+
+  .propDisc {
+    width: 32vw;
+    height: 32vw;
+  }
+
+  .badgeNum {
+    width: 7vw;
+    height: 7vw;
+    font-size: 4vw;
+  }
+}

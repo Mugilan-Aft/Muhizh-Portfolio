@@ -1,0 +1,312 @@
+.hero {
+  position: relative;
+  min-height: 66vw;
+  background-color: var(--lime);
+  color: var(--ink);
+  padding-top: 10vw;
+  padding-bottom: 14vw;
+  text-align: center;
+  z-index: 6;
+}
+
+.heroTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroLine {
+  font-size: 19.2vw;
+  line-height: 0.73;
+}
+
+.boxStage {
+  position: relative;
+  width: 44vw;
+  margin: 2vw auto 0;
+}
+
+.risingBadge {
+  display: inline-block;
+  background-color: var(--forest);
+  color: var(--lime);
+  padding: 1vw 2.2vw;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.8vw;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard);
+  margin-bottom: -2vw;
+  position: relative;
+  z-index: 2;
+}
+
+.boxImg {
+  width: 100%;
+  height: auto;
+  border-radius: 2vw;
+  box-shadow: var(--shadow-hard);
+}
+
+.conveyorSection {
+  background-color: var(--forest);
+  margin-top: -10.336vw;
+  padding: 15vw 0 12vw;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2vw;
+  overflow: hidden;
+  z-index: 4;
+}
+
+.conveyorTrack {
+  display: flex;
+  gap: 2vw;
+  padding: 0 3vw;
+  width: max-content;
+  animation: conveyor 24s linear infinite;
+}
+
+.conveyorReverse {
+  animation-direction: reverse;
+}
+
+@keyframes conveyor {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-30%);
+  }
+}
+
+.pill,
+.pillPhoto,
+.pillDark {
+  height: 13.567vw;
+  min-width: 24vw;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4vw;
+  color: var(--ink);
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+  padding: 0 3vw;
+}
+
+.pillDark {
+  background-color: var(--news-off);
+  color: var(--lime);
+}
+
+.pillPhoto {
+  padding: 0;
+  width: 24vw;
+}
+
+.pillImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reasonSection {
+  background-color: var(--lime);
+  color: var(--ink);
+  padding: 8vw 6vw 16vw;
+  text-align: center;
+  z-index: 5;
+}
+
+.reasonTitle {
+  font-size: 6.25vw;
+  line-height: 0.85;
+  letter-spacing: -0.188vw;
+}
+
+.graphSection {
+  background-color: var(--forest);
+  margin-top: -10.336vw;
+  padding: 16vw 5vw 8vw;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4vw;
+  align-items: center;
+}
+
+.graphSheet {
+  background-image: url("/textures/graph-paper.svg");
+  background-size: cover;
+  padding: 5vw;
+  transform: rotate(-2.5deg);
+  box-shadow: var(--shadow-hard);
+}
+
+.graphStatement {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 4.5vw;
+  line-height: 0.88;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.graphPhotos {
+  display: flex;
+  flex-direction: column;
+  gap: 3vw;
+}
+
+.graphPhoto {
+  width: 24vw;
+}
+
+.waveSection {
+  background-color: var(--forest);
+  color: var(--lime);
+  padding: 6vw 4vw;
+  overflow: hidden;
+}
+
+.waveSvg {
+  width: 100%;
+  height: 14vw;
+}
+
+.waveText {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 64px;
+  fill: var(--lime);
+  text-transform: uppercase;
+}
+
+.waveMobileHeading {
+  display: none;
+}
+
+.waveLabels {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 2vw;
+  margin-top: 2vw;
+}
+
+.waveLabel {
+  background-color: var(--lime);
+  color: var(--ink);
+  padding: 1vw 2.4vw;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.2vw;
+  box-shadow: var(--shadow-hard);
+}
+
+.ctaSection {
+  background-color: var(--lime);
+  color: var(--ink);
+  padding: 8vw 4vw 18vw;
+  text-align: center;
+}
+
+.ctaTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 10.417vw;
+  line-height: 7.986vw;
+  letter-spacing: -0.313vw;
+  text-transform: uppercase;
+  margin-bottom: 4vw;
+}
+
+.ctaStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+}
+
+.ctaDisc {
+  width: 22vw;
+  height: 22vw;
+}
+
+@media (max-width: 743px) {
+  .hero {
+    padding-top: 32vw;
+  }
+
+  .heroLine {
+    font-size: 26vw;
+  }
+
+  .boxStage {
+    width: 82vw;
+  }
+
+  .risingBadge {
+    font-size: 4vw;
+    padding: 2vw 5vw;
+  }
+
+  .pill,
+  .pillPhoto,
+  .pillDark {
+    height: 45vw;
+    min-width: 64vw;
+    font-size: 10vw;
+  }
+
+  .reasonTitle {
+    font-size: 14vw;
+  }
+
+  .graphSection {
+    grid-template-columns: 1fr;
+    padding-top: 22vw;
+  }
+
+  .graphStatement {
+    font-size: 9vw;
+  }
+
+  .graphPhoto {
+    width: 64vw;
+    margin: 0 auto;
+  }
+
+  .waveSvg {
+    display: none;
+  }
+
+  .waveMobileHeading {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 10vw;
+    text-align: center;
+    margin-bottom: 6vw;
+  }
+
+  .waveLabel {
+    font-size: 5vw;
+    padding: 2.5vw 6vw;
+  }
+
+  .ctaTitle {
+    font-size: 12.308vw;
+    line-height: 9.487vw;
+  }
+
+  .ctaDisc {
+    width: 48vw;
+    height: 48vw;
+  }
+}

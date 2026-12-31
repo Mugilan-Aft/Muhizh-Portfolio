@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <rect width="1200" height="1200" fill="#c8c8c8" />
+  <g opacity="0.55">
+    <polygon points="0,0 310,140 160,340" fill="#ffffff" />
+    <polygon points="310,140 620,60 480,320" fill="#7a7a7a" />
+    <polygon points="620,60 940,210 760,390" fill="#efefef" />
+    <polygon points="940,210 1200,0 1200,320" fill="#8c8c8c" />
+    <polygon points="0,340 160,340 280,620 0,580" fill="#858585" />
+    <polygon points="160,340 480,320 390,590" fill="#f7f7f7" />
+    <polygon points="480,320 760,390 610,660" fill="#787878" />
+    <polygon points="760,390 1200,320 1010,640" fill="#f2f2f2" />
+    <polygon points="0,580 280,620 140,910 0,880" fill="#ededed" />
+    <polygon points="280,620 610,660 440,940" fill="#818181" />
+    <polygon points="610,660 1010,640 830,960" fill="#ffffff" />
+    <polygon points="1010,640 1200,720 1200,980 830,960" fill="#747474" />
+    <polygon points="0,880 140,910 340,1200 0,1200" fill="#7f7f7f" />
+    <polygon points="140,910 440,940 340,1200" fill="#f4f4f4" />
+    <polygon points="440,940 830,960 660,1200" fill="#8c8c8c" />
+    <polygon points="830,960 1200,980 1200,1200 660,1200" fill="#ececec" />
+  </g>
+  <g stroke="#ffffff" stroke-opacity="0.38" stroke-width="1.5" fill="none">
+    <polyline points="0,0 310,140 620,60 940,210 1200,0" />
+    <polyline points="0,340 160,340 480,320 760,390 1200,320" />
+    <polyline points="0,580 280,620 610,660 1010,640 1200,720" />
+    <polyline points="0,880 140,910 440,940 830,960 1200,980" />
+    <polyline points="310,140 160,340 280,620 140,910 340,1200" />
+    <polyline points="620,60 480,320 610,660 440,940 660,1200" />
+    <polyline points="940,210 760,390 1010,640 830,960" />
+  </g>
+  <g stroke="#555555" stroke-opacity="0.28" stroke-width="1.5" fill="none">
+    <polyline points="312,142 482,322 392,592 612,662 832,962" />
+    <polyline points="162,342 392,592 282,622 442,942" />
+    <polyline points="762,392 612,662 1012,642" />
+  </g>
+</svg>

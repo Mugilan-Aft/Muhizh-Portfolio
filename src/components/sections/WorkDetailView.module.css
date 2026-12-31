@@ -1,0 +1,321 @@
+.hero {
+  position: relative;
+  min-height: 54vw;
+  padding: 9vw 4vw 14vw;
+  z-index: 6;
+}
+
+.backWrap {
+  position: relative;
+  z-index: 5;
+  margin-bottom: 2vw;
+}
+
+.heroCenter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 30vw;
+}
+
+.heroTitle {
+  font-size: 14vw;
+  line-height: 0.78;
+  text-align: center;
+}
+
+.heroDisc {
+  width: 24vw;
+  height: 24vw;
+  margin-top: -4vw;
+  z-index: 4;
+}
+
+.originSection {
+  position: relative;
+  margin-top: -10.336vw;
+  padding: 16vw 5vw 16vw;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 5vw;
+  align-items: center;
+  z-index: 4;
+}
+
+.originPhoto {
+  width: 34vw;
+}
+
+.originRight {
+  position: relative;
+}
+
+.originStatement {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 5.278vw;
+  line-height: 0.88;
+  letter-spacing: -0.12vw;
+  text-transform: uppercase;
+}
+
+.doubleUnderline {
+  text-decoration: underline;
+  text-decoration-style: double;
+  text-underline-offset: 0.12em;
+}
+
+.midTape {
+  position: absolute;
+  top: 42%;
+  right: 8%;
+  width: 12vw;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.variantsSection {
+  padding: 6vw 5vw;
+}
+
+.variantsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(26vw, 1fr));
+  gap: 3vw;
+}
+
+.variantCard {
+  background-color: var(--cream);
+  color: var(--ink);
+  border-radius: var(--radius-index);
+  padding: 2vw;
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+
+.variantImgWrap {
+  border-radius: 1.8vw;
+  overflow: hidden;
+  transition: transform 0.28s ease;
+}
+
+.variantCard:hover .variantImgWrap {
+  transform: scale(0.74);
+}
+
+.variantImg {
+  width: 100%;
+  height: auto;
+}
+
+.variantTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.4vw;
+  margin-top: 1.2vw;
+}
+
+.variantSub {
+  font-size: max(12px, 1vw);
+  margin-bottom: 1vw;
+}
+
+.variantChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5vw;
+  transition: transform 0.28s ease;
+}
+
+.variantCard:hover .variantChips {
+  transform: translateY(-0.4vw);
+}
+
+.chip {
+  background-color: var(--cream-rule);
+  padding: 0.35vw 0.8vw;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: max(11px, 0.9vw);
+}
+
+.powersSection {
+  padding: 8vw 4vw;
+}
+
+.powersFrame {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3vw;
+}
+
+.powersSide {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 7vw;
+  line-height: 0.85;
+}
+
+.powersStack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vw;
+}
+
+.powerCard {
+  background-color: var(--cream);
+  color: var(--ink);
+  border-radius: 2vw;
+  padding: 1.8vw 2.4vw;
+  text-align: left;
+  box-shadow: var(--shadow-hard);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6vw;
+}
+
+.powerTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.2vw;
+}
+
+.powerDesc {
+  font-size: max(12px, 1.05vw);
+  display: none;
+}
+
+.powerCardOpen .powerDesc {
+  display: block;
+}
+
+.reelSection {
+  padding: 6vw 4vw 10vw;
+  overflow: hidden;
+}
+
+.reelHeader {
+  margin-bottom: 2vw;
+}
+
+.reelRow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 42vw;
+  gap: 3vw;
+  overflow-x: auto;
+  padding: 2vw 1vw 4vw;
+}
+
+.reelItem {
+  width: 100%;
+}
+
+.nextSection {
+  padding: 8vw 4vw 18vw;
+  text-align: center;
+  overflow: hidden;
+}
+
+.nextLink {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vw;
+}
+
+.nextKicker {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2vw;
+}
+
+.nextTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 9vw;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.nextDisc {
+  width: 22vw;
+  height: 22vw;
+  margin-bottom: -10vw;
+}
+
+@media (max-width: 743px) {
+  .hero {
+    padding-top: 32vw;
+  }
+
+  .heroTitle {
+    font-size: 20vw;
+  }
+
+  .heroDisc {
+    width: 48vw;
+    height: 48vw;
+  }
+
+  .originSection {
+    grid-template-columns: 1fr;
+    padding-top: 22vw;
+  }
+
+  .originPhoto {
+    width: 74vw;
+    margin: 0 auto;
+  }
+
+  .originStatement {
+    font-size: 10.8vw;
+  }
+
+  .variantsGrid {
+    grid-template-columns: 72vw;
+    justify-content: center;
+    gap: 6vw;
+  }
+
+  .variantTitle {
+    font-size: 6vw;
+  }
+
+  .powersFrame {
+    grid-template-columns: 1fr;
+  }
+
+  .powersSide {
+    font-size: 14vw;
+    text-align: center;
+  }
+
+  .powerTitle {
+    font-size: 6vw;
+  }
+
+  .powerDesc {
+    display: block;
+    font-size: 3.6vw;
+  }
+
+  .reelRow {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: 6vw;
+  }
+
+  .nextTitle {
+    font-size: 16vw;
+  }
+
+  .nextDisc {
+    width: 46vw;
+    height: 46vw;
+  }
+}

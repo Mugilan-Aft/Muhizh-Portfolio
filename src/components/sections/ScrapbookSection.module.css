@@ -1,0 +1,250 @@
+.section {
+  position: relative;
+  height: 120vw;
+  background-color: var(--forest);
+  margin-top: -10.336vw;
+  padding-top: 14vw;
+  z-index: 4;
+  overflow: hidden;
+}
+
+/* Frosted translucent clear tape unrolling from hero roll */
+.centerStrip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  width: 9.2vw;
+  height: 98vw;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.28) 42%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: brightness(1.06);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.stripSerrated {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.7vw;
+  height: 0.7vw;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 50%, transparent 50%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.22) 50%, transparent 50%);
+  background-size: 0.8vw 0.8vw;
+  background-repeat: repeat-x;
+}
+
+.stickyNote {
+  position: absolute;
+  top: 16vw;
+  left: 7vw;
+  width: 21vw;
+  background-color: #f7e44c;
+  color: #4f3a00;
+  padding: 2.2vw 2vw 2.4vw;
+  box-shadow: var(--shadow-hard);
+  z-index: 7;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.stickyNote:active {
+  cursor: grabbing;
+}
+
+.stickyTape {
+  position: absolute;
+  top: -1.6vw;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8vw;
+  pointer-events: none;
+}
+
+.paperClip {
+  position: absolute;
+  bottom: -2.4vw;
+  left: -1.8vw;
+  width: 4.5vw;
+  transform: rotate(16deg);
+  pointer-events: none;
+}
+
+.stickyTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.4vw;
+  margin-bottom: 1vw;
+}
+
+.stickyList {
+  list-style: none;
+  font-family: var(--font-hand);
+  font-size: 1.15vw;
+  line-height: 2;
+}
+
+.stickyList li {
+  display: flex;
+  align-items: center;
+  gap: 0.6vw;
+  border-bottom: 1px dotted rgba(79, 58, 0, 0.45);
+}
+
+.todoCircle {
+  width: 0.85vw;
+  height: 0.85vw;
+  border-radius: 50%;
+  border: 0.14vw solid #4f3a00;
+  flex-shrink: 0;
+}
+
+.artworkWrap {
+  position: absolute;
+  top: 46vw;
+  left: 3vw;
+  width: 40vw;
+  z-index: 5;
+}
+
+.artNote {
+  margin-bottom: 1.5vw;
+  margin-left: 2vw;
+}
+
+.artPhoto {
+  width: 36vw;
+}
+
+.cardboard {
+  position: absolute;
+  top: 17vw;
+  right: 0;
+  width: 51.4vw;
+  height: 65.5vw;
+  background-image: url("/textures/cardboard.svg");
+  background-size: cover;
+  padding: 7.5vw 4.5vw 6vw 6.5vw;
+  box-shadow: var(--shadow-hard);
+  z-index: 4;
+}
+
+.cardboardTape {
+  position: absolute;
+  top: -3.4vw;
+  left: 52%;
+  transform: translateX(-50%);
+  width: 36vw;
+}
+
+.statement {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 6.071vw;
+  line-height: 0.82;
+  letter-spacing: -0.182vw;
+  text-transform: uppercase;
+  color: var(--kraft-ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.22em;
+}
+
+.wordGroup {
+  display: inline-flex;
+}
+
+.letterClip {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.letterInner {
+  display: inline-block;
+}
+
+.giftWrap {
+  position: absolute;
+  bottom: -3vw;
+  right: 2vw;
+  width: 36vw;
+  transform: rotate(-7deg);
+  z-index: 5;
+  box-shadow: var(--shadow-hard);
+  border-radius: 1.5vw;
+  overflow: hidden;
+}
+
+.giftImg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 743px) {
+  .section {
+    height: 207vw;
+    padding-top: 24vw;
+  }
+
+  .centerStrip {
+    width: 18vw;
+    height: 175vw;
+  }
+
+  .stickyNote {
+    top: 24vw;
+    left: 5vw;
+    width: 54vw;
+    padding: 5vw;
+  }
+
+  .stickyTitle {
+    font-size: 7vw;
+  }
+
+  .stickyList {
+    font-size: 3.8vw;
+  }
+
+  .todoCircle {
+    width: 2.6vw;
+    height: 2.6vw;
+    border-width: 0.4vw;
+  }
+
+  .cardboard {
+    top: 72vw;
+    right: -25vw;
+    width: 70vw;
+    height: 75vw;
+  }
+
+  .statement {
+    display: none;
+  }
+
+  .artworkWrap {
+    top: 112vw;
+    left: 5vw;
+    width: 72vw;
+  }
+
+  .artPhoto {
+    width: 68vw;
+  }
+
+  .giftWrap {
+    width: 56vw;
+    bottom: 2vw;
+    right: -8vw;
+  }
+}

@@ -1,0 +1,35 @@
+.tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-tag);
+  padding: 0.678vw 0.9vw 0.678vw 1.6em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: max(11px, 1.111vw);
+  line-height: 1.111vw;
+  text-transform: uppercase;
+  box-shadow: 0.2vw 0.3vw 0 rgba(0, 0, 0, 0.2);
+  will-change: transform;
+}
+
+.dots {
+  position: absolute;
+  left: 0.45em;
+  top: 18%;
+  bottom: 18%;
+  width: 0.208vw;
+  background-image: radial-gradient(circle, currentColor 0.09vw, transparent 0.1vw);
+  background-size: 0.208vw 0.417vw;
+  background-repeat: repeat-y;
+  opacity: 0.55;
+}
+
+@media (max-width: 743px) {
+  .tag {
+    font-size: 3.2vw;
+    line-height: 3.6vw;
+    padding: 1.6vw 2.4vw 1.6vw 1.6em;
+    border-radius: 1.2vw;
+  }
+}
