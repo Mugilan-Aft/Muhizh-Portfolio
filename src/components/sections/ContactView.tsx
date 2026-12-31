@@ -2,11 +2,21 @@
 
 import { useState } from 'react';
 import { motion } from 'motion/react';
+import { z } from 'zod';
 import type { SiteSettings } from '@/lib/keystatic';
 import { HeaderMark } from '@/components/chrome/HeaderMark';
 import { ArcHeading } from '@/components/primitives/ArcHeading';
 import { PerforatedTag } from '@/components/primitives/PerforatedTag';
 import styles from './ContactView.module.css';
+
+const clientSchema = z.object({
+  name: z.string().trim().min(1, 'Name is required').max(120),
+  company: z.string().trim().max(120).optional().default(''),
+  phone: z.string().trim().max(40).optional().default(''),
+  email: z.string().trim().email('Please enter a valid email'),
+  message: z.string().trim().min(5, 'Please write a short message (min 5 chars)').max(4000),
+  website: z.string().optional().default(''),
+});
 
 export function ContactView({ settings }: { settings: SiteSettings }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -18,7 +28,7 @@ export function ContactView({ settings }: { settings: SiteSettings }) {
     setErrorMsg('');
 
     const fd = new FormData(e.currentTarget);
-    const payload = {
+    const raw = {
       name: String(fd.get('name') ?? ''),
       company: String(fd.get('company') ?? ''),
       phone: String(fd.get('phone') ?? ''),
@@ -26,6 +36,15 @@ export function ContactView({ settings }: { settings: SiteSettings }) {
       message: String(fd.get('message') ?? ''),
       website: String(fd.get('website') ?? ''), // honeypot
     };
+
+    const parsed = clientSchema.safeParse(raw);
+    if (!parsed.success) {
+      setStatus('error');
+      setErrorMsg(parsed.error.issues[0]?.message ?? 'Please check the required fields.');
+      return;
+    }
+
+    const payload = parsed.data;
 
     try {
       const res = await fetch('/api/contact', {

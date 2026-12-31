@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { motion } from 'motion/react';
 import type { PostItem, SiteSettings } from '@/lib/keystatic';
 import { HeaderMark } from '@/components/chrome/HeaderMark';
@@ -17,7 +18,22 @@ export function BlogIndexView({
   settings: SiteSettings;
   posts: PostItem[];
 }) {
-  const [filter, setFilter] = useState<'all' | 'event' | 'news'>('all');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialParam = searchParams.get('category');
+  const [filter, setFilter] = useState<'all' | 'event' | 'news'>(
+    initialParam === 'event' || initialParam === 'news' ? initialParam : 'all'
+  );
+
+  useEffect(() => {
+    const p = searchParams.get('category');
+    setFilter(p === 'event' || p === 'news' ? p : 'all');
+  }, [searchParams]);
+
+  const selectFilter = (key: 'all' | 'event' | 'news') => {
+    setFilter(key);
+    router.replace(key === 'all' ? '/blog' : `/blog?category=${key}`, { scroll: false });
+  };
   const lead = posts[0];
   const rest = posts.slice(1).filter((p) => (filter === 'all' ? true : p.category === filter));
 
@@ -57,7 +73,7 @@ export function BlogIndexView({
               <button
                 key={key}
                 type="button"
-                onClick={() => setFilter(key)}
+                onClick={() => selectFilter(key)}
                 className={`${styles.filterBtn} ${active ? styles.filterActive : ''}`}
               >
                 <span>{key.toUpperCase()}</span>
