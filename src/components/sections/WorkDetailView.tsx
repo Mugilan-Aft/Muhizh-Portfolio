@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import type { ProjectItem, SiteSettings } from '@/lib/keystatic';
@@ -27,6 +27,17 @@ export function WorkDetailView({
   const nextTheme = getProjectTheme(nextProject.themeSlot);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [openPower, setOpenPower] = useState(0);
+
+  // Recolour scrollbar to match this project's theme
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty('--scroll-track', theme.word);
+    root.setProperty('--scroll-thumb', theme.tagBg);
+    return () => {
+      root.setProperty('--scroll-track', 'var(--ink)');
+      root.setProperty('--scroll-thumb', 'var(--lime)');
+    };
+  }, [theme.tagBg, theme.word]);
 
   const statementWords = project.originStatement.split(' ');
   const lastWord = statementWords.pop() ?? '';
@@ -71,6 +82,15 @@ export function WorkDetailView({
           />
         </div>
         <div className={styles.originRight}>
+          <div className={styles.metaBar}>
+            <PerforatedTag text={`ROLE: ${project.role}`} bg={theme.tagBg} ink={theme.tagInk} tiltDeg={-1.5} />
+            <PerforatedTag text={project.year} bg={theme.tagBg} ink={theme.tagInk} tiltDeg={1.5} />
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noreferrer" className={styles.liveBtn}>
+                LIVE SITE ↗
+              </a>
+            )}
+          </div>
           <p className={styles.originStatement} style={{ color: theme.ring }}>
             {statementWords.join(' ')}{' '}
             <span className={styles.doubleUnderline}>{lastWord}</span>
@@ -79,8 +99,11 @@ export function WorkDetailView({
         </div>
       </section>
 
-      {/* 3. Variant cards */}
+      {/* 3. Key Deliverables (Variants) */}
       <section className={`${styles.variantsSection} paper-texture`} style={{ backgroundColor: theme.bg }}>
+        <h2 className={styles.sectionKicker} style={{ color: theme.word }}>
+          KEY DELIVERABLES
+        </h2>
         <div className={styles.variantsGrid}>
           {project.variants.map((v, i) => (
             <article
@@ -105,11 +128,11 @@ export function WorkDetailView({
         </div>
       </section>
 
-      {/* 4. SUPER / POWERS */}
+      {/* 4. Results (SUPER / POWERS) */}
       <section className={`${styles.powersSection} paper-texture`} style={{ backgroundColor: theme.bg }}>
         <div className={styles.powersFrame}>
           <span className={styles.powersSide} style={{ color: theme.word }}>
-            SUPER
+            KEY
           </span>
           <div className={styles.powersStack}>
             {project.superPowers.map((sp, i) => {
@@ -128,7 +151,7 @@ export function WorkDetailView({
             })}
           </div>
           <span className={styles.powersSide} style={{ color: theme.word }}>
-            POWERS
+            RESULTS
           </span>
         </div>
       </section>
@@ -170,7 +193,10 @@ export function WorkDetailView({
       </section>
 
       <Lightbox
-        images={project.reelImages}
+        items={project.reelImages.map((src, i) => ({
+          src,
+          caption: `${project.name} — Frame ${i + 1}`,
+        }))}
         activeIndex={lightboxIdx}
         onClose={() => setLightboxIdx(null)}
         onChange={setLightboxIdx}

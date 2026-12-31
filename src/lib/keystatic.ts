@@ -48,6 +48,7 @@ export interface ProjectItem {
   role: string;
   tools: string[];
   year: string;
+  liveUrl?: string;
   summary: string;
   originStatement: string;
   coverImage: string;
@@ -360,6 +361,7 @@ export async function getAllProjects(): Promise<ProjectItem[]> {
           role: entry.role,
           tools: [...entry.tools],
           year: entry.year,
+          liveUrl: entry.liveUrl || undefined,
           summary: entry.summary,
           originStatement: entry.originStatement,
           coverImage: entry.coverImage || '/placeholders/project-1.svg',

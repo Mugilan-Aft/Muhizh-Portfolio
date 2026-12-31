@@ -52,6 +52,32 @@
   position: relative;
 }
 
+.metaBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1vw;
+  margin-bottom: 2vw;
+}
+
+.liveBtn {
+  background-color: var(--cream);
+  color: var(--ink);
+  padding: 0.65vw 1.4vw;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(12px, 1.1vw);
+  box-shadow: 0.25vw 0.35vw 0 rgba(0, 0, 0, 0.25);
+}
+
+.sectionKicker {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.2vw;
+  margin-bottom: 2vw;
+}
+
 .originStatement {
   font-family: var(--font-display);
   font-weight: 800;

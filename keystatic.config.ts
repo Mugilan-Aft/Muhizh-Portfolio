@@ -104,6 +104,7 @@ export default config({
         role: fields.text({ label: 'Role', defaultValue: 'Design & Engineering' }),
         tools: fields.array(fields.text({ label: 'Tool / Skill' }), { label: 'Tags (Role/Tools/Year)' }),
         year: fields.text({ label: 'Year', defaultValue: '2026' }),
+        liveUrl: fields.text({ label: 'Optional Live URL', defaultValue: '' }),
         summary: fields.text({ label: 'Slider Summary', multiline: true }),
         originStatement: fields.text({ label: 'Detail Origin Statement', multiline: true }),
         coverImage: fields.text({ label: 'Cover Image Path', defaultValue: '/placeholders/project-1.svg' }),

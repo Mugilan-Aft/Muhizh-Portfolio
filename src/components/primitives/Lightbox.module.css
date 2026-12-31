@@ -75,6 +75,14 @@
   text-align: center;
 }
 
+.caption {
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: max(13px, 1vw);
+  text-align: center;
+}
+
 @media (max-width: 743px) {
   .stage {
     max-width: 94vw;
