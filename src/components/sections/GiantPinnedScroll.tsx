@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -17,6 +17,13 @@ gsap.registerPlugin(ScrollTrigger);
 export function GiantPinnedScroll({ settings }: { settings: SiteSettings }) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const clusterRefs = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    const onResize = () => ScrollTrigger.refresh();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useGSAP(
     () => {
@@ -24,29 +31,61 @@ export function GiantPinnedScroll({ settings }: { settings: SiteSettings }) {
       if (prefersReduced || !sectionRef.current || !trackRef.current) return;
 
       const track = trackRef.current;
-      const totalScrollX = Math.max(0, track.scrollWidth - window.innerWidth);
-      if (totalScrollX <= 0) return;
+      const clusters = clusterRefs.current.filter(Boolean) as HTMLDivElement[];
+      if (clusters.length < 2) return;
 
-      const isMobile = window.innerWidth <= 743;
-      const dipY = isMobile ? '-18vw' : '-26vw';
+      // Compute waypoints from real element positions and rebuild on invalidate/resize
+      const getWaypoints = () => {
+        const vw = window.innerWidth;
+        const baseTop = clusters[0]?.offsetTop ?? 0;
+        const c1 = clusters[0]!;
+        const c2 = clusters[1]!;
+        const c3 = clusters[2] ?? clusters[1]!;
 
-      // Path per DESIGN.md §4.5: right -> diagonally down -> right -> diagonally up -> right
+        const x1End = -(c1.offsetLeft + c1.offsetWidth * 0.55 - vw * 0.5);
+        const x2Center = -(c2.offsetLeft + c2.offsetWidth * 0.45 - vw * 0.5);
+        const y2Offset = -(c2.offsetTop - baseTop);
+        const x3End = -(track.scrollWidth - vw + vw * 0.08);
+        const y3Offset = -(c3.offsetTop - baseTop);
+
+        return { x1End, x2Center, y2Offset, x3End, y3Offset };
+      };
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           start: 'top top',
-          end: () => `+=${totalScrollX + window.innerHeight * 0.6}`,
+          end: () => `+=${Math.max(1200, track.scrollWidth - window.innerWidth + window.innerHeight * 0.5)}`,
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
         },
       });
 
-      tl.to(track, { x: -totalScrollX * 0.24, y: 0, ease: 'none', duration: 0.24 })
-        .to(track, { x: -totalScrollX * 0.48, y: dipY, ease: 'none', duration: 0.24 })
-        .to(track, { x: -totalScrollX * 0.72, y: dipY, ease: 'none', duration: 0.24 })
-        .to(track, { x: -totalScrollX * 0.9, y: 0, ease: 'none', duration: 0.18 })
-        .to(track, { x: -totalScrollX, y: 0, ease: 'none', duration: 0.1 });
+      tl.to(track, {
+        x: () => getWaypoints().x1End,
+        y: 0,
+        ease: 'none',
+        duration: 0.25,
+      })
+        .to(track, {
+          x: () => getWaypoints().x2Center,
+          y: () => getWaypoints().y2Offset,
+          ease: 'none',
+          duration: 0.25,
+        })
+        .to(track, {
+          x: () => getWaypoints().x2Center - window.innerWidth * 0.35,
+          y: () => getWaypoints().y2Offset,
+          ease: 'none',
+          duration: 0.2,
+        })
+        .to(track, {
+          x: () => getWaypoints().x3End,
+          y: () => getWaypoints().y3Offset,
+          ease: 'none',
+          duration: 0.3,
+        });
     },
     { scope: sectionRef }
   );
@@ -67,6 +106,9 @@ export function GiantPinnedScroll({ settings }: { settings: SiteSettings }) {
           return (
             <div
               key={idx}
+              ref={(el) => {
+                clusterRefs.current[idx] = el;
+              }}
               className={`${styles.wordCluster} ${isMiddle ? styles.clusterLower : ''}`}
             >
               <span className={styles.badgeNum}>{idx + 1}</span>

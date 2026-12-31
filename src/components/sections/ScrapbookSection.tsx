@@ -15,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function ScrapbookSection({
   statement,
+  projects,
 }: {
   statement: string;
   projects: ProjectItem[];
@@ -91,8 +92,15 @@ export function ScrapbookSection({
 
   return (
     <section ref={sectionRef} className={`${styles.section} paper-texture`}>
-      {/* Center unrolling frosted clear OPP tape strip */}
+      {/* Center unrolling frosted clear OPP tape strip carrying project thumbnails */}
       <div ref={stripRef} className={styles.centerStrip} aria-hidden="true">
+        <div className={styles.stripThumbs}>
+          {projects.slice(0, 4).map((p) => (
+            <div key={p.slug} className={styles.stripThumb}>
+              <Image src={p.coverImage} alt="" width={160} height={160} className={styles.stripImg} />
+            </div>
+          ))}
+        </div>
         <div className={styles.stripSerrated} />
       </div>
 
